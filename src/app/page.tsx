@@ -24,7 +24,6 @@ import {
   ArrowRight,
   Loader2,
   AlertCircle,
-  CheckCircle2,
 } from "lucide-react";
 
 type AuthMode = "sign-in" | "sign-up";
@@ -205,30 +204,13 @@ export default function AuthPage() {
           </div>
         </div>
 
-        <div className="max-w-md space-y-5">
+        <div className="max-w-sm space-y-3">
           <h1 className="text-3xl font-bold leading-tight">
-            Built for independent pharmacies in Davao City.
+            POS &amp; inventory for independent pharmacies.
           </h1>
-          <p className="text-sm text-slate-300 leading-relaxed">
-            Fast counter checkout, FEFO batch &amp; expiry tracking, multi-unit
-            selling (piece, blister, box), and BIR-ready SC/PWD sales records in
-            one clean cloud system.
+          <p className="text-sm text-slate-400">
+            Checkout, FEFO expiry tracking, and multi-unit stock in one place.
           </p>
-
-          <div className="space-y-3 pt-2 text-xs text-slate-300">
-            <div className="flex items-center gap-2.5">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span>Unified workspace for Owners, Pharmacists, and Cashiers</span>
-            </div>
-            <div className="flex items-center gap-2.5">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span>Real-time batch expiry &amp; low-stock alerts</span>
-            </div>
-            <div className="flex items-center gap-2.5">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span>Isolated multi-tenant cloud database on Neon Postgres</span>
-            </div>
-          </div>
         </div>
 
         <div className="text-xs text-slate-500">
@@ -283,15 +265,10 @@ export default function AuthPage() {
               </button>
             </div>
 
-            <div className="mb-6">
-              <h2 className="text-2xl font-bold text-slate-900">
-                {mode === "sign-in" ? "Welcome back" : "Create your account"}
+            <div className="mb-5">
+              <h2 className="text-xl font-bold text-slate-900">
+                {mode === "sign-in" ? "Sign in" : "Create account"}
               </h2>
-              <p className="text-sm text-slate-500 mt-1">
-                {mode === "sign-in"
-                  ? "Sign in with your Apotheca credentials to continue."
-                  : "Start your pharmacy workspace with a 14-day free trial."}
-              </p>
             </div>
 
             <form onSubmit={handleSubmit} noValidate className="space-y-4">
@@ -557,7 +534,7 @@ export default function AuthPage() {
                   </>
                 ) : (
                   <>
-                    {mode === "sign-in" ? "Sign In" : "Create Pharmacy Account"}
+                    {mode === "sign-in" ? "Sign In" : "Create Account"}
                     <ArrowRight className="w-4 h-4" />
                   </>
                 )}
